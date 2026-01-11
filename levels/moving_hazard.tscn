@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://bushpkli410sh"]
+
+[ext_resource type="Script" uid="uid://btgi5hjihs2c" path="res://levels/moving_hazard.gd" id="1_8pumt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkvlt"]
+albedo_color = Color(0.8117647, 0.8862745, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8pumt"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x55ir"]
+points = PackedVector3Array(-1.5, -1.4997059, -1.4997059, 1.5, 1.4997756, 1.4997756, 1.5, -1.4997756, 1.4997756, 1.5, 1.4997756, -1.4997756, -1.5, 1.4997059, 1.4997059, 1.5, -1.4997756, -1.4997756, -1.5, -1.4997059, 1.4997059, -1.5, 1.4997059, -1.4997059)
+
+[node name="MovingHazard" type="AnimatableBody3D" groups=["Fail"]]
+script = ExtResource("1_8pumt")
+direction = Vector3(0, 2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_wkvlt")
+mesh = SubResource("BoxMesh_8pumt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_x55ir")

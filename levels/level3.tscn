@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3 uid="uid://iuw8lumklgp5"]
+
+[ext_resource type="Script" uid="uid://cki0bctm6pqxd" path="res://levels/LandingPad/landing_pad.gd" id="1_kvvkh"]
+[ext_resource type="PackedScene" uid="uid://ca2bk14bmbdj7" path="res://Player/player.tscn" id="2_aaqj5"]
+[ext_resource type="AudioStream" uid="uid://cdjvcqihm30eh" path="res://House In a Forest Loop.ogg" id="3_aaqj5"]
+
+[sub_resource type="Environment" id="Environment_5xgho"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5xgho"]
+albedo_color = Color(0.41319197, 0.22568619, 0.105913095, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u52ul"]
+albedo_color = Color(0.28627452, 0.21568628, 0.8235294, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vonw3"]
+albedo_color = Color(0.16085148, 0.5381386, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r40rm"]
+albedo_color = Color(0.7882353, 0.09019608, 0, 1)
+
+[node name="Level" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5xgho")
+
+[node name="Floor" type="CSGBox3D" parent="." groups=["Fail"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
+use_collision = true
+size = Vector3(30, 8, 5)
+material = SubResource("StandardMaterial3D_5xgho")
+
+[node name="LaunchPad" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.2, 0)
+use_collision = true
+size = Vector3(3, 0.4, 3)
+material = SubResource("StandardMaterial3D_u52ul")
+
+[node name="LandingPad" type="CSGBox3D" parent="." groups=["Goal"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.2, 0)
+use_collision = true
+size = Vector3(3, 0.4, 3)
+material = SubResource("StandardMaterial3D_vonw3")
+script = ExtResource("1_kvvkh")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98977625, 0.14262894, 0, -0.14262894, 0.98977625, 0, 4.4065514, 9.22829)
+
+[node name="Player" parent="." instance=ExtResource("2_aaqj5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6085296, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." groups=["Fail"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0874939, 1.5680847, -0.09112549)
+use_collision = true
+size = Vector3(5.3584595, 2.1361694, 1.9251709)
+material = SubResource("StandardMaterial3D_r40rm")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." groups=["Fail"]]
+transform = Transform3D(0.930973, 0.36508802, 0, -0.36508802, 0.930973, 0, 0, 0, 1, 0.0874939, 7.3449817, -0.09112549)
+use_collision = true
+size = Vector3(5.3584595, 1.1847839, 1.9251709)
+material = SubResource("StandardMaterial3D_r40rm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_aaqj5")
+autoplay = true
