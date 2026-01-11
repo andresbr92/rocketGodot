@@ -1,9 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://p1pxt53eg3i"]
+[gd_scene load_steps=8 format=3 uid="uid://p1pxt53eg3i"]
 
 [ext_resource type="Script" uid="uid://cki0bctm6pqxd" path="res://levels/LandingPad/landing_pad.gd" id="1_r40rm"]
 [ext_resource type="PackedScene" uid="uid://ca2bk14bmbdj7" path="res://Player/player.tscn" id="2_6q4t8"]
 [ext_resource type="PackedScene" uid="uid://bushpkli410sh" path="res://levels/moving_hazard.tscn" id="3_qyb5k"]
-[ext_resource type="AudioStream" uid="uid://cdjvcqihm30eh" path="res://House In a Forest Loop.ogg" id="4_py88r"]
 
 [sub_resource type="Environment" id="Environment_5xgho"]
 
@@ -53,7 +52,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6085296, 0)
 
 [node name="MovingHazard" parent="." instance=ExtResource("3_qyb5k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9758286, 0)
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("4_py88r")
-autoplay = true

@@ -1,8 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://iuw8lumklgp5"]
+[gd_scene load_steps=8 format=3 uid="uid://iuw8lumklgp5"]
 
 [ext_resource type="Script" uid="uid://cki0bctm6pqxd" path="res://levels/LandingPad/landing_pad.gd" id="1_kvvkh"]
 [ext_resource type="PackedScene" uid="uid://ca2bk14bmbdj7" path="res://Player/player.tscn" id="2_aaqj5"]
-[ext_resource type="AudioStream" uid="uid://cdjvcqihm30eh" path="res://House In a Forest Loop.ogg" id="3_aaqj5"]
 
 [sub_resource type="Environment" id="Environment_5xgho"]
 
@@ -63,7 +62,3 @@ transform = Transform3D(0.930973, 0.36508802, 0, -0.36508802, 0.930973, 0, 0, 0,
 use_collision = true
 size = Vector3(5.3584595, 1.1847839, 1.9251709)
 material = SubResource("StandardMaterial3D_r40rm")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("3_aaqj5")
-autoplay = true

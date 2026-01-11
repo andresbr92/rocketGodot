@@ -1,7 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://ca2bk14bmbdj7"]
+[gd_scene load_steps=10 format=3 uid="uid://ca2bk14bmbdj7"]
 
 [ext_resource type="Script" uid="uid://362yhs1h577l" path="res://Player/Player.gd" id="1_4flbx"]
 [ext_resource type="AudioStream" uid="uid://cf5g2edw04kc2" path="res://SFX - Death Explosion.ogg" id="2_4ntmi"]
+[ext_resource type="AudioStream" uid="uid://cu80djobgkplk" path="res://SFX - Success.ogg" id="3_btcbx"]
+[ext_resource type="AudioStream" uid="uid://dsv7c63xtd5oi" path="res://SFX - Main engine thrust.ogg" id="4_gwnis"]
+[ext_resource type="PackedScene" uid="uid://ux6ivcx1ovdp" path="res://Player/booster_particles.tscn" id="5_k53q1"]
+[ext_resource type="PackedScene" uid="uid://dcecb8hw7dbrv" path="res://Player/explosion_particles.tscn" id="6_vtle1"]
+[ext_resource type="PackedScene" uid="uid://jfwajmrh6ca7" path="res://Player/success_particles.tscn" id="7_od3ui"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4flbx"]
 
@@ -33,5 +38,27 @@ transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 1
 
 [node name="ExplosionAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_4ntmi")
+
+[node name="SuccessAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_btcbx")
+
+[node name="BoostAudio" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_gwnis")
+
+[node name="BoosterParticlesLeft" parent="." instance=ExtResource("5_k53q1")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.5, -1, 0)
+emitting = false
+
+[node name="BoosterParticlesRight" parent="." instance=ExtResource("5_k53q1")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.5, -1, 0)
+emitting = false
+
+[node name="BoosterParticlesCenter" parent="." instance=ExtResource("5_k53q1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0486234, 0)
+emitting = false
+
+[node name="ExplosionParticles" parent="." instance=ExtResource("6_vtle1")]
+
+[node name="SuccessParticles" parent="." instance=ExtResource("7_od3ui")]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
